@@ -10,6 +10,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,700;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        const origWarn = console.warn;
+        console.warn = (...args) => {
+            if (typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) {
+                return;
+            }
+            origWarn.apply(console, args);
+        };
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="limpar.js"></script>
     <script src="impressao-modulo.js"></script>
@@ -159,7 +168,6 @@
                         <label class="block text-center text-xs font-bold tracking-wider mb-1 uppercase drop-shadow text-gray-100">PAGAMENTO</label>
                         <div class="capsule-input px-3 py-2 text-center text-xl md:text-2xl font-extrabold text-gray-900 shadow-md flex items-center justify-center">
                             <span class="text-xs font-semibold text-gray-500 mr-1">R$</span>
-                            <!-- CAMPO DE PAGAMENTO SOMENTE LEITURA (sem classe capsule-input duplicada) -->
                             <input id="input-pagamento" type="text" readonly class="w-full text-center p-0 border-none focus:ring-0 text-xl md:text-2xl bg-transparent text-gray-900 font-extrabold" placeholder="0,00">
                         </div>
                     </div>
@@ -198,7 +206,6 @@
                     <label class="mb-1 text-gray-200 tracking-wider">CÓDIGO</label>
                     <div class="capsule-input px-3 py-1.5 flex items-center space-x-2">
                         <i class="fa-solid fa-barcode text-gray-700 text-xl"></i>
-                        <!-- CAMPO DE CÓDIGO RESTRITO A NÚMEROS, PONTO E ASTERISCO -->
                         <input id="input-codigo" type="text" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9*.]/g, '')" class="w-full text-base font-mono uppercase tracking-wider" placeholder="Código ou Barcode" autocomplete="off" disabled>
                     </div>
                 </div>
@@ -516,7 +523,7 @@
         function tocarBip() {
             const audio = document.getElementById('audio-bip');
             if (audio) {
-                audio.currentTime = 0; // Reinicia o áudio caso toque seguido
+                audio.currentTime = 0;
                 audio.play().catch(e => console.log("Áudio aguardando interação:", e));
             }
         }
