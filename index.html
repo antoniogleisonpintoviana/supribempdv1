@@ -11,10 +11,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,700;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-	<script src="limpar.js"></script>
-	<script src="impressao-modulo.js"></script>
-	<script src="cancelamento-modulo.js"></script>
-		<script src="sangria-modulo.js"></script>
+    <script src="limpar.js"></script>
+    <script src="impressao-modulo.js"></script>
+    <script src="cancelamento-modulo.js"></script>
+    <script src="sangria-modulo.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -97,49 +97,11 @@
     </style>
 </head>
 <body class="flex flex-col h-screen text-white select-none">
-    <!-- AUDIO -->
-   <!-- TAG DO ÁUDIO (Na raiz do repositório) -->
+    <!-- TAG DO ÁUDIO (Na raiz do repositório) -->
     <audio id="audio-bip" src="bip.mp3" preload="auto"></audio>
 
-
-	<!-- Container oculto que carrega o teclado.html da sua raiz -->
-<iframe id="janela-teclado" src="teclado.html" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 850px; height: 520px; border: 2px solid #444; border-radius: 10px; z-index: 9999; background: #121212;"></iframe>
-
-<script>
-  // Ouve a tecla T no notebook
-  window.addEventListener('keydown', (e) => {
-    if ((e.key === 't' || e.key === 'T') && document.activeElement.tagName !== 'INPUT') {
-      const teclado = document.getElementById('janela-teclado');
-      teclado.style.display = teclado.style.display === 'none' ? 'block' : 'none';
-    }
-  });
-</script>
-
-    <!-- SEUS OUTROS SCRIPTS DO SISTEMA -->
-    <!-- ... -->
-
-    <!-- SCRIPT ISOLADO DO BIP (Não interfere em nada do sistema) -->
-    <script src="bip.js"></script>
-</body>
-</html>
-    <script>
-		// Função simples para disparar o som do bip
-function tocarBip() {
-    const audio = document.getElementById('audio-bip');
-    if (audio) {
-        audio.currentTime = 0; // Reinicia o áudio caso toque seguido
-        audio.play().catch(e => console.log("Áudio aguardando interação:", e));
-    }
-}
-		document.getElementById('input-codigo').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-        tocarBip(); // <--- Toca o som do bip na hora do Enter
-        processBarcode(e.target.value);
-    }
-});
-	</script>
-
-    
+    <!-- Container oculto que carrega o teclado.html da sua raiz -->
+    <iframe id="janela-teclado" src="teclado.html" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 850px; height: 520px; border: 2px solid #444; border-radius: 10px; z-index: 9999; background: #121212;"></iframe>
 
     <!-- TOP BAR -->
     <header class="bg-pdv-purple px-4 py-2 border-b border-purple-900 flex items-center justify-between text-xs md:text-sm font-bold tracking-wide">
@@ -197,8 +159,8 @@ function tocarBip() {
                         <label class="block text-center text-xs font-bold tracking-wider mb-1 uppercase drop-shadow text-gray-100">PAGAMENTO</label>
                         <div class="capsule-input px-3 py-2 text-center text-xl md:text-2xl font-extrabold text-gray-900 shadow-md flex items-center justify-center">
                             <span class="text-xs font-semibold text-gray-500 mr-1">R$</span>
-                            <!-- CAMPO DE PAGAMENTO SOMENTE LEITURA -->
-                            <input id="input-pagamento" type="text" readonly class="w-full text-center capsule-input p-0 border-none focus:ring-0 text-xl md:text-2xl bg-transparent text-gray-900" placeholder="0,00">
+                            <!-- CAMPO DE PAGAMENTO SOMENTE LEITURA (sem classe capsule-input duplicada) -->
+                            <input id="input-pagamento" type="text" readonly class="w-full text-center p-0 border-none focus:ring-0 text-xl md:text-2xl bg-transparent text-gray-900 font-extrabold" placeholder="0,00">
                         </div>
                     </div>
                 </div>
@@ -378,6 +340,9 @@ function tocarBip() {
         </div>
     </div>
 
+    <!-- SCRIPT ISOLADO DO BIP -->
+    <script src="bip.js"></script>
+
     <!-- JAVASCRIPT LOGIC -->
     <script>
         const productsDB = {
@@ -385,73 +350,75 @@ function tocarBip() {
             '78910001002': { name: 'FEIJÃO CARIOCA 1KG', price: 7.50 },
             '78910001003': { name: 'LEITE INTEGRAL 1L', price: 4.89 },
             '78910001004': { name: 'ÓLEO DE SOJA 900ML', price: 6.29 },
-           // Hortifrúti - Anteriores
-    '1': { name: 'ABACATE KG', price: 8.49 },
-    '2': { name: 'ABACAXI UN', price: 8.99 },
-    '3': { name: 'ALFACE UN', price: 4.50 },
-    '4': { name: 'ALHO KG', price: 24.90 },
-    '5': { name: 'BATATA DOCE KG', price: 4.49 },
-	'6': { name: 'BATATA INGLESA KG', price: 4.49 },
-    '8': { name: 'BETERRABA KG', price: 6.50 },
-    '9': { name: 'CEBOLA BRANCA KG', price: 5.99 },
-    '11': { name: 'CENOURA KG', price: 4.99 },
 
-    // Hortifrúti - Novos Acréscimos
-    '12': { name: 'COENTRO UN', price: 2.00 },
-    '14': { name: 'COCO SECO UN', price: 5.50 },
-    '15': { name: 'COCO VERDE UN', price: 5.00 },
-    '17': { name: 'GOIABA KG', price: 7.99 },
-    '18': { name: 'LARANJA KG', price: 4.50 },
-    '19': { name: 'LIMÃO TAIITI KG', price: 5.99 },
-    '20': { name: 'MACAXEIRA KG', price: 6.99 },
-    '23': { name: 'MARACUJÁ KG', price: 9.90 },
-    '25': { name: 'INHAME KG', price: 12.90 },
-    '26': { name: 'MANGA COIOTE KG', price: 6.50 },
-    '29': { name: 'MELÃO JAPONÊS KG', price: 7.49 },
-    '31': { name: 'PERA KG', price: 11.90 },
-    '37': { name: 'TANGERINA KG', price: 8.50 },
-    '49': { name: 'MAÇÃ NACIONAL KG', price: 9.80 },
-    '55': { name: 'ATA KG', price: 14.90 },
-    '56': { name: 'CEBOLINHA UN', price: 2.00 },
-    '66': { name: 'MANGA TOMY KG', price: 5.99 },
-    '71': { name: 'COUVE UN', price: 3.50 },
-    '72': { name: 'MANGA ROSA KG', price: 6.20 },
-    '86': { name: 'AMEIXA FRESCA KG', price: 18.90 },
-    '91': { name: 'GENGIBRE KG', price: 15.90 },
-    '32985': { name: 'LIMÃO GALEGO KG', price: 7.50 },
-			'24851': { name: 'GELO EM CUBOS PINHEIRO 3KG', price: 8.99 },
-'22549': { name: 'FILE PEITO AURORA BDJ 1KG', price: 23.99 },
-		'23443': { name: 'INGRED FEIJOADA PERDIGAO 880G', price: 26.99 },
-'32467': { name: 'LINGUICA MISTA MERCI PCT 215G', price: 7.49 },
-'29020': { name: 'PEITO FGO RESFRIADO REGINA BDJ 700G', price: 15.99 },
-'997': { name: 'PATINHO PC OU PEDACO KG', price: 53.99 },
-'22468': { name: 'LINGUICA CALABRESA SEARA PCT 400G', price: 14.99 },
-'6048': { name: 'COXA FRANGO REGINA BDJ 1KG', price: 14.99 },
-'25886': { name: 'LINGUICA CALABRESA MERCI 360G', price: 8.99 },
+            // Hortifrúti - Anteriores
+            '1': { name: 'ABACATE KG', price: 8.49 },
+            '2': { name: 'ABACAXI UN', price: 8.99 },
+            '3': { name: 'ALFACE UN', price: 4.50 },
+            '4': { name: 'ALHO KG', price: 24.90 },
+            '5': { name: 'BATATA DOCE KG', price: 4.49 },
+            '6': { name: 'BATATA INGLESA KG', price: 4.49 },
+            '8': { name: 'BETERRABA KG', price: 6.50 },
+            '9': { name: 'CEBOLA BRANCA KG', price: 5.99 },
+            '11': { name: 'CENOURA KG', price: 4.99 },
 
-		
-  '184448': { name: 'FILEZINHO FRANGO AURORA PCT 1KG SASSAMI', price: 19.99 },
-  '170787': { name: 'FIGADO BOVINO PEDACO KG', price: 16.99 },
-  '174678': { name: 'COXINHA ASA FRANGO SADIA 1KG PCT ZIP', price: 17.99 },
-  '181313': { name: 'COXINHA ASA FRANGO TIJUCA BDJ 1KG', price: 13.99 },
-  '170670': { name: 'AVE CHESTER PERDIGAO KG CONG', price: 36.99 },
-  '170724': { name: 'AVE ESPECIAL BANQUETE REGINA KG TEMP CONG', price: 18.99 },
-  '170621': { name: 'PICANHA BOVINA FRIBAL KG RESF PECA', price: 72.99 },
-  '170624': { name: 'LING CALABRESA GOSTOSINHA 360G', price: 8.49 },
-  '170654': { name: 'COXAO MOLE PC OU PEDACO KG', price: 53.99 },
-  '170786': { name: 'BISTECA BOVINA KG', price: 54.99 },
-  '170996': { name: 'FILE MIGNON BOVINO KG S/ CORDAO', price: 156.99 },
-  '171104': { name: 'BACON SADIA KG', price: 37.99 },
-  '171153': { name: 'PERU PERDIGAO KG TEMPERADO CONG', price: 37.99 },
-  '170903': { name: 'BACON DEF PERDIGAO KG', price: 34.49 },
-  '170952': { name: 'CORACAO BOVINO KG', price: 17.49 },
-  '171302': { name: 'RABO BOVINO KG', price: 46.99 },
-  '171306': { name: 'COXAO DURO PC OU PEDACO KG', price: 51.99 },
-  '171335': { name: 'ASSA FACIL PERDIGAO PCT 1,2KG COXA FRANGO', price: 25.99 },
-  '171354': { name: 'CONTRAFILE PC OU PEDACO KG', price: 60.79 },
-  '171514': { name: 'LAGARTO PC OU PEDACO KG', price: 50.99 },
-  '171279': { name: 'COSTELA SUINA PERDIGAO CONG KG', price: 30.49 },
-			            // Laticínios, Frios e Congelados (extraídos)
+            // Hortifrúti - Novos Acréscimos
+            '12': { name: 'COENTRO UN', price: 2.00 },
+            '14': { name: 'COCO SECO UN', price: 5.50 },
+            '15': { name: 'COCO VERDE UN', price: 5.00 },
+            '17': { name: 'GOIABA KG', price: 7.99 },
+            '18': { name: 'LARANJA KG', price: 4.50 },
+            '19': { name: 'LIMÃO TAIITI KG', price: 5.99 },
+            '20': { name: 'MACAXEIRA KG', price: 6.99 },
+            '23': { name: 'MARACUJÁ KG', price: 9.90 },
+            '25': { name: 'INHAME KG', price: 12.90 },
+            '26': { name: 'MANGA COIOTE KG', price: 6.50 },
+            '29': { name: 'MELÃO JAPONÊS KG', price: 7.49 },
+            '31': { name: 'PERA KG', price: 11.90 },
+            '37': { name: 'TANGERINA KG', price: 8.50 },
+            '49': { name: 'MAÇÃ NACIONAL KG', price: 9.80 },
+            '55': { name: 'ATA KG', price: 14.90 },
+            '56': { name: 'CEBOLINHA UN', price: 2.00 },
+            '66': { name: 'MANGA TOMY KG', price: 5.99 },
+            '71': { name: 'COUVE UN', price: 3.50 },
+            '72': { name: 'MANGA ROSA KG', price: 6.20 },
+            '86': { name: 'AMEIXA FRESCA KG', price: 18.90 },
+            '91': { name: 'GENGIBRE KG', price: 15.90 },
+            '32985': { name: 'LIMÃO GALEGO KG', price: 7.50 },
+            '24851': { name: 'GELO EM CUBOS PINHEIRO 3KG', price: 8.99 },
+
+            // Açougue / Congelados
+            '22549': { name: 'FILE PEITO AURORA BDJ 1KG', price: 23.99 },
+            '23443': { name: 'INGRED FEIJOADA PERDIGAO 880G', price: 26.99 },
+            '32467': { name: 'LINGUICA MISTA MERCI PCT 215G', price: 7.49 },
+            '29020': { name: 'PEITO FGO RESFRIADO REGINA BDJ 700G', price: 15.99 },
+            '997': { name: 'PATINHO PC OU PEDACO KG', price: 53.99 },
+            '22468': { name: 'LINGUICA CALABRESA SEARA PCT 400G', price: 14.99 },
+            '6048': { name: 'COXA FRANGO REGINA BDJ 1KG', price: 14.99 },
+            '25886': { name: 'LINGUICA CALABRESA MERCI 360G', price: 8.99 },
+            '184448': { name: 'FILEZINHO FRANGO AURORA PCT 1KG SASSAMI', price: 19.99 },
+            '170787': { name: 'FIGADO BOVINO PEDACO KG', price: 16.99 },
+            '174678': { name: 'COXINHA ASA FRANGO SADIA 1KG PCT ZIP', price: 17.99 },
+            '181313': { name: 'COXINHA ASA FRANGO TIJUCA BDJ 1KG', price: 13.99 },
+            '170670': { name: 'AVE CHESTER PERDIGAO KG CONG', price: 36.99 },
+            '170724': { name: 'AVE ESPECIAL BANQUETE REGINA KG TEMP CONG', price: 18.99 },
+            '170621': { name: 'PICANHA BOVINA FRIBAL KG RESF PECA', price: 72.99 },
+            '170624': { name: 'LING CALABRESA GOSTOSINHA 360G', price: 8.49 },
+            '170654': { name: 'COXAO MOLE PC OU PEDACO KG', price: 53.99 },
+            '170786': { name: 'BISTECA BOVINA KG', price: 54.99 },
+            '170996': { name: 'FILE MIGNON BOVINO KG S/ CORDAO', price: 156.99 },
+            '171104': { name: 'BACON SADIA KG', price: 37.99 },
+            '171153': { name: 'PERU PERDIGAO KG TEMPERADO CONG', price: 37.99 },
+            '170903': { name: 'BACON DEF PERDIGAO KG', price: 34.49 },
+            '170952': { name: 'CORACAO BOVINO KG', price: 17.49 },
+            '171302': { name: 'RABO BOVINO KG', price: 46.99 },
+            '171306': { name: 'COXAO DURO PC OU PEDACO KG', price: 51.99 },
+            '171335': { name: 'ASSA FACIL PERDIGAO PCT 1,2KG COXA FRANGO', price: 25.99 },
+            '171354': { name: 'CONTRAFILE PC OU PEDACO KG', price: 60.79 },
+            '171514': { name: 'LAGARTO PC OU PEDACO KG', price: 50.99 },
+            '171279': { name: 'COSTELA SUINA PERDIGAO CONG KG', price: 30.49 },
+
+            // Laticínios, Frios e Congelados
             '170776': { name: 'LEITE PASTEURIZADO TIPO C BETANIA 1L INTEGRAL', price: 4.99 },
             '170783': { name: 'MORTADELA DEFUMADA SEARA KG', price: 25.99 },
             '170893': { name: 'MARGARINA PURO SABOR 500G C/ SAL', price: 4.99 },
@@ -459,7 +426,7 @@ function tocarBip() {
             '172394': { name: 'PAO QUEIJO CONG RAINHA 400G COQUETEL', price: 6.29 },
             '173899': { name: 'STEAK PERDIGAO 100G FRANGO', price: 2.29 },
             '174542': { name: 'LEITE UHT JAGUARIBE 1L INTEGRAL', price: 6.39 },
-            '175365': { name: 'CLUBE', price: 14.99 }, // conferir: parece etiqueta/card promocional
+            '175365': { name: 'CLUBE', price: 14.99 },
             '175933': { name: 'IOGURTE NESTLE 160G NATURAL DESN', price: 5.49 },
             '176344': { name: 'STEAK FRANGO SEARA 100G TRAD', price: 1.79 },
             '177970': { name: 'NUGGETS FRANGO SADIA 300G TRADICIONAL', price: 11.49 },
@@ -483,14 +450,14 @@ function tocarBip() {
             '201015': { name: 'QUEIJO GALBANI 150G MUSSARELA FATIADO', price: 11.49 },
             '205645': { name: 'HAMBURGUER REZENDE 56G MISTO', price: 0.99 },
 
-			            // Mercearia (novos extraídos)
+            // Mercearia
             '170720': { name: 'FEIJAO CORDA FIBRA 1KG', price: 6.99 },
             '170958': { name: 'AVEIA INT QUAKER CX 165G FLOCOS REGULARES', price: 4.99 },
             '170969': { name: 'LEITE PO NINHO LT 380G INTEGRAL', price: 19.99 },
             '171224': { name: 'CAFE SANTA CLARA VACUO 250G PREMIUM', price: 13.99 },
             '172092': { name: 'MACARRAO FORTALEZA 400G NINHO', price: 4.99 },
             '172182': { name: 'MOLHO TOMATE PREDILECTA SCH 300G TRAD', price: 1.89 },
-            '172263': { name: 'CLUBE', price: 3.29 }, // conferir: parece etiqueta/card promocional
+            '172263': { name: 'CLUBE', price: 3.29 },
             '172592': { name: 'FERMENTO PO OETKER 100G', price: 5.49 },
             '172651': { name: 'MACARRAO FORTALEZA 400G ESPAGUETE FAIXA DOUR', price: 4.49 },
             '173231': { name: 'MACARRAO ESTRELA 400G PARAFUSO', price: 3.59 },
@@ -514,7 +481,8 @@ function tocarBip() {
             '186185': { name: 'ARROZ TIO JOAO 1KG PARBOLIZADO', price: 5.99 },
             '186668': { name: 'ACUCAR DEMERARA UNIAO 1KG', price: 4.99 },
             '194438': { name: 'FARINHA PANKO MARIZA 250G', price: 10.69 },
-                         // Bebidas (novos extraídos)
+
+            // Bebidas
             '171342': { name: 'REFRIGERANTE FANTA PET 2L UVA', price: 8.99 },
             '171700': { name: 'REFRIGERANTE SPRITE LT 350ML SEM ACUCAR', price: 3.19 },
             '171987': { name: 'CACHACA PITU 965ML TRADICIONAL', price: 10.99 },
@@ -541,367 +509,43 @@ function tocarBip() {
             '192869': { name: 'COCA COLA PET 250ML ZERO ACUCAR', price: 2.59 },
             '196099': { name: 'REFRIG ANTARCTICA PET 200ML GUARANA S ACUCAR', price: 1.99 },
             '196599': { name: 'VINHO BRANCO VALE DAS VIDEIRAS 750ML SECO', price: 12.99 },
-            '199829': { name: 'AGUA MINERAL PETROPOLIS 500ML C GAS', price: 1.69 },
-            '200686': { name: 'BEATS LONG NECK 269ML RED MIX', price: 7.99 },
-            '202050': { name: 'REFRIGERANTE CAJU SAO GERALDO LT 350ML ZERO', price: 3.59 },
-            '205902': { name: 'AGUA MINERAL INDAIA 500ML C GAS', price: 1.99 },
-            // Biscoitos e Cookies (novos extraídos)
-            '170630': { name: 'BISCOITO ESTRELA 400G COQUERITO', price: 4.99 },
-            '171014': { name: 'BISCOITO CLUB SOCIAL RECHEADO 106G REQUEIJAO', price: 6.49 },
-            '171554': { name: 'COOKIES PIRAQUE 80G CHOCOLATE', price: 3.79 },
-            '171581': { name: 'BISCOITO ESTRELA 307G MAIZENA', price: 5.99 },
-            '171683': { name: 'BISC LEITE ANIMADOS ZOO 40G COBERT CHOC', price: 2.99 },
-            '171762': { name: 'COOKIES PIRAQUE 80G BAUNILHA', price: 3.79 },
-            '172112': { name: 'BISCOITO FORTALEZA 400G MINI CRACKER', price: 5.99 },
-            '172118': { name: 'BISCOITO FORTALEZA MARIA 350G TRADICIONAL', price: 6.99 },
-            '172120': { name: 'BISCOITO FORTALEZA MAIZENA 350G TRADICIONAL', price: 6.99 },
-            '172163': { name: 'BISCOITO FORTALEZA SORTIDOS 400G DOCE', price: 5.99 },
-            '172365': { name: 'BISCOITO FORTALEZA AGUA E SAL 350G', price: 5.99 },
-            '175474': { name: 'BISC ROSQUINHA ESTRELA 300G CHOCOLATE', price: 4.59 },
-            '175529': { name: 'BISC RICHESTER WAFER 30G ANIMADOS ZOO CHOCOLATE', price: 0.99 },
-            '176516': { name: 'BISCOITO FORTALEZA FOFITOS 400G LEITE', price: 5.99 },
-            '177052': { name: 'BISC FORTALEZA AMANTEIGADO 270G CHOCOLATE', price: 7.89 },
-            '179913': { name: 'COOKIES BIOSOFT ZERO LACTOSE 100G C GOTAS CHOC', price: 8.99 },
-            '186194': { name: 'BISC RECH ANIMADOS ZOO 40G CHOC SUICO', price: 1.29 },
-            '186491': { name: 'COOKIES BIOSOFT ZERO LACTOSE 100G BAUNILHA C CHOC', price: 8.99 },
-            '188891': { name: 'BISCOITO NESFIT DELICE 140G CACAU E AVELA', price: 4.99 },
-            '190747': { name: 'BISC DOCE PIRAQUE 25G MINI ROLADINHO GOIABA', price: 1.59 },
-            '191171': { name: 'BISC RECH RICHESTER ESCURETO 71,2G', price: 1.89 },
-            '191383': { name: 'COOKIES PIRAQUE 40G BAUNILHA', price: 1.99 },
-            '191609': { name: 'BISC WAFER PIRAQUE 100G MORANGO', price: 2.99 },
-            '192143': { name: 'COOKIES PIRAQUE 40G CHOCOLATE', price: 1.99 },
-            '192383': { name: 'BISC WAFER PIRAQUE 100G LIMAO', price: 2.99 },
-            '194529': { name: 'BISC SALGADO PIRAQUE 138G INTEGRAL', price: 4.99 },
-            '195058': { name: 'BISCOITO PETYAN 350G COCO', price: 3.99 },
-            '195612': { name: 'BISC FORTALEZA CREAM CRACKER 350G LEGITIMO', price: 5.49 },
-            '197786': { name: 'BISCOITO SALITO S 3 DE MAIO 100G QUEIJO', price: 2.29 },
-            '204283': { name: 'BISC SOU SWEET JASMINE INT 75G BANANA AVEIA', price: 6.49 },
-			[
-  { "codigo": "140", "nome": "Ave Especial Banquete Regina Kg Temp Cong", "preco": 18.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "152", "nome": "Bacon Def Seara Kg", "preco": 30.49, "unidade": "kg", "pesavel": true },
-  { "codigo": "175", "nome": "Ave Chester Perdigao Kg Cong", "preco": 36.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "201", "nome": "Músculo Bovino Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "205", "nome": "Peito Bovino C/ Osso Kg (Dianteiro)", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "206", "nome": "Carre Suino Cong. Kg", "preco": 18.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "208", "nome": "Bisteca Bovina Kg", "preco": 54.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "210", "nome": "Osso Buco Kg (Dianteiro)", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "211", "nome": "Bife Alcatra Bovina Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "212", "nome": "Figado Bovino Pedaco Kg", "preco": 16.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "218", "nome": "Costela Dianteira Bovina Kg (Dianteiro)", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "228", "nome": "Lombo Moído Bovino C/ Osso Kg (Dianteiro)", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "230", "nome": "Picadinho Bovino Kg (Dianteiro)", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "237", "nome": "Picanha Bovina Fribal Kg Resf Peca", "preco": 72.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "306", "nome": "Ling Calabresa Gostosinha 360g", "preco": 8.49, "unidade": "un", "pesavel": false },
-  { "codigo": "339", "nome": "Pe Suino Salgado Aurora Kg", "preco": 17.49, "unidade": "kg", "pesavel": true },
-  { "codigo": "340", "nome": "Rabo Suino Guaiuba Kg", "preco": 24.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "345", "nome": "Alcatra C Maminha Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "600", "nome": "Frango Resfriado Regina Kg", "preco": 12.49, "unidade": "kg", "pesavel": true },
-  { "codigo": "993", "nome": "Coxao Mole Pc Ou Pedaco Kg", "preco": 47.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "996", "nome": "Coxão Duro Pç Ou Pedaço Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "997", "nome": "Patinho Pc Ou Pedaco Kg", "preco": 53.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "1002", "nome": "Lagarto Pç Ou Pedaço Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "1009", "nome": "Fraldinha Pç Ou Pedaço Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "1013", "nome": "Contrafilé Pç Ou Pedaço Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "1422", "nome": "Assa Fácil Perdigão Pct 1,2kg Coxa Frango", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "1604", "nome": "Costela Suína Perdigão Cong Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "5594", "nome": "Ossada Bovina Kg (Dianteiro)", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "5997", "nome": "Coxinha Asa Frango Sadia 1kg Pct Zip", "preco": 17.99, "unidade": "un", "pesavel": false },
-  { "codigo": "6048", "nome": "Coxa Frango Regina Bdj 1kg", "preco": 14.99, "unidade": "un", "pesavel": false },
-  { "codigo": "7712", "nome": "Coxa Frango Tijuca Bdj 1kg", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "8157", "nome": "Sobrecoxa Frango Tijuca Bdj 1kg", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "8332", "nome": "Steak Frango Seara 100g Trad", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "9948", "nome": "Filé Peito Frango Sadia Pct 1kg", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "14995", "nome": "Coxinha Asa Frango Tijuca Bdj 1kg", "preco": 13.99, "unidade": "un", "pesavel": false },
-  { "codigo": "18757", "nome": "Camarão Fisgo Desc 300g Cong Coz", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "19837", "nome": "Linguiça Toscana Grill Regina Pct 700g", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "20394", "nome": "Filezinho Frango Aurora Pct 1kg Sassami", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "22468", "nome": "Linguica Calabresa Seara Pct 400g", "preco": 14.99, "unidade": "un", "pesavel": false },
-  { "codigo": "22549", "nome": "File Peito Aurora Bdj 1kg", "preco": 23.99, "unidade": "un", "pesavel": false },
-  { "codigo": "23443", "nome": "Ingred Feijoada Perdigao 880g", "preco": 26.99, "unidade": "un", "pesavel": false },
-  { "codigo": "25886", "nome": "Linguica Calabresa Merci 360g", "preco": 8.99, "unidade": "un", "pesavel": false },
-  { "codigo": "28278", "nome": "Sobrepaleta Suína Sadia Kg S/ Osso Cong", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "28500", "nome": "Peito Bovino Moído Kg (Dianteiro)", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "29020", "nome": "Peito Fgo Resfriado Regina Bdj 700g", "preco": 15.99, "unidade": "un", "pesavel": false },
-  { "codigo": "32467", "nome": "Linguica Mista Merci Pct 215g", "preco": 7.49, "unidade": "un", "pesavel": false },
-  { "codigo": "32798", "nome": "Cubinhos Filé Frango Tijuca Cong Bdj 1kg", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "32961", "nome": "Patinho Moído Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "34979", "nome": "Carne Moída Camará 500g", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "35588", "nome": "Coxa Sobrecoxa Super Frango Bdj 1kg", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "36877", "nome": "Maminha Bovina Maturatta Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "37974", "nome": "Sobrepaleta Suína Ecofrigo Cong Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "43495", "nome": "Linguiça Mista Gostosinha Pct 700g", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "44896", "nome": "Peito Frango Cong Sadia Pct 400g Em Tiras", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "44991", "nome": "Sobrecoxa Temp Regina Pct 700g Faca Facil", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "45426", "nome": "Almôndega Toda Hora 1kg Carne Bovina", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "45669", "nome": "Panelada Vó Chiquinha 1kg Temperada", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "45671", "nome": "Carne Sol Desfiada Vó Chiquinha Pct 500g Cong", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "45793", "nome": "Coxa Granja Regina Faça Fácil Pct 700g", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "46463", "nome": "Costela Bovina Ponta Agulha Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "47093", "nome": "Almôndega Chuletão 1kg Cong Carne Bovina", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "48591", "nome": "Frango A Passarinho Regina Pct 1kg", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "51576", "nome": "Meio da Asa Frango Jagua Pct 700g", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "53499", "nome": "Picanha Bovina Toda Hora Cong Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "156507", "nome": "Jerked Beef Friboi 400g Dianteiro", "preco": 19.99, "unidade": "un", "pesavel": false },
-  { "codigo": "156850", "nome": "Picadinho Bovino Moído Kg (Dianteiro)", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "156868", "nome": "Bife Especial Moído Kg (Dianteiro)", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "99901", "nome": "Maminha Toda Hora Cong Kg", "preco": 19.99, "unidade": "kg", "pesavel": true },
-  { "codigo": "99902", "nome": "Coxa Sobrecoxa Guibon Un Cong Kg", "preco": 19.99, "unidade": "kg", "pesavel": true }
-]
-
-
+            '199829': { name: 'AGUA MINERAL PETROPOLIS 500ML C GAS', price: 2.29 }
         };
 
-        let caixaAberto = false;
-        let fundoTroco = 0.00;
-        let operadorLogado = "";
-        let currentCart = [];
-        let totalAmount = 0.00;
-
-        const clockEl = document.getElementById('live-clock');
-        const inputCodigo = document.getElementById('input-codigo');
-        const inputQtd = document.getElementById('input-qtd');
-        const inputPreco = document.getElementById('input-preco');
-        const dispItemTotal = document.getElementById('disp-item-total');
-        const dispTotalCompra = document.getElementById('disp-total-compra');
-        const inputPagamento = document.getElementById('input-pagamento');
-        const dispRestante = document.getElementById('disp-restante');
-        const dispTroco = document.getElementById('disp-troco');
-        const receiptContainer = document.getElementById('receipt-items-container');
-        const receiptSubtotal = document.getElementById('receipt-subtotal-val');
-        const itemsCountLabel = document.getElementById('items-count-label');
-        const emptyReceiptMsg = document.getElementById('empty-receipt-msg');
-        const statusMessage = document.getElementById('status-message');
-        const statusCaixaTopo = document.getElementById('status-caixa-topo');
-        const statusIconLock = document.getElementById('status-icon-lock');
-        const footerOperador = document.getElementById('footer-operador');
-        const helpModal = document.getElementById('modal-help');
-
-        function updateClock() {
-            const now = new Date();
-            clockEl.textContent = `${now.toLocaleDateString('pt-BR')} ${now.toLocaleTimeString('pt-BR')}`;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        function formatBRL(val) {
-            return val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
-        function formatQtd(val) {
-            return Number.isInteger(val) ? val.toString() : val.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-        }
-
-        function toggleHelpModal() {
-            helpModal.classList.toggle('hidden');
-        }
-
-        function quickAdd(code) {
-            processBarcode(code);
-            helpModal.classList.add('hidden');
-        }
-
-        function abrirCaixa() {
-            if (caixaAberto) {
-                alert("O caixa já se encontra aberto!");
-                return;
-            }
-
-            let senhaInformada = prompt("--- ABERTURA DE CAIXA ---\nDigite a senha do operador:");
-            if (senhaInformada === null) return;
-
-            if (senhaInformada !== "031498") {
-                alert("❌ Senha incorreta! Acesso negado.");
-                return;
-            }
-
-            let fundoInformado = prompt("Digite o valor do fundo de troco inicial (Ex: 50.00):", "50.00");
-            if (fundoInformado === null) return;
-
-            caixaAberto = true;
-            fundoTroco = parseFloat(fundoInformado.replace(',', '.')) || 0;
-            operadorLogado = "001 - Gleison";
-
-            statusCaixaTopo.className = "text-green-700 text-xs font-bold uppercase tracking-wider flex items-center";
-            statusCaixaTopo.innerHTML = `<i class="fa-solid fa-circle text-[8px] mr-1 animate-pulse"></i> CAIXA ABERTO`;
-            footerOperador.textContent = operadorLogado;
-            statusMessage.textContent = `CAIXA ABERTO - FUNDO DE TROCO: R$ ${formatBRL(fundoTroco)}`;
-            statusIconLock.className = "fa-solid fa-lock-open text-green-500 text-lg";
-
-            inputCodigo.disabled = false;
-            inputCodigo.focus();
-            renderReceipt();
-        }
-
-        function verificarAberturaOuFocar() {
-            if (!caixaAberto) abrirCaixa();
-            else inputCodigo.focus();
-        }
-
-        function calculateChange() {
-            const pag = parseFloat(inputPagamento.value.replace(/\./g, '').replace(',', '.')) || 0;
-            const diff = pag - totalAmount;
-
-            if (diff >= 0) {
-                dispTroco.textContent = formatBRL(diff);
-                dispRestante.textContent = "0,00";
-            } else {
-                dispTroco.textContent = "0,00";
-                dispRestante.textContent = formatBRL(Math.abs(diff));
+        // Função simples para disparar o som do bip
+        function tocarBip() {
+            const audio = document.getElementById('audio-bip');
+            if (audio) {
+                audio.currentTime = 0; // Reinicia o áudio caso toque seguido
+                audio.play().catch(e => console.log("Áudio aguardando interação:", e));
             }
         }
 
-        function processBarcode(rawCode) {
-            if (!caixaAberto) {
-                alert("Caixa Fechado! Pressione F1 para abrir o caixa.");
-                abrirCaixa();
-                return;
-            }
-            if (!rawCode) return;
-
-            let qty = parseFloat(inputQtd.value.replace(',', '.')) || 1;
-            let code = rawCode.trim();
-
-            if (code.includes('*')) {
-                const parts = code.split('*');
-                qty = parseFloat(parts[0].replace(',', '.')) || 1;
-                code = parts[1].trim();
-            }
-
-            let product = productsDB[code] || { name: `PRODUTO GENÉRICO (${code})`, price: 9.99 };
-
-            inputPreco.value = formatBRL(product.price);
-            const itemTotal = Math.round((product.price * qty) * 100) / 100;
-            dispItemTotal.textContent = formatBRL(itemTotal);
-
-            const isKg = product.name.toUpperCase().includes('KG') || !Number.isInteger(qty);
-            const newItem = {
-                id: currentCart.length + 1,
-                code: code,
-                name: product.name,
-                qty: qty,
-                unitLabel: isKg ? 'KG' : 'UN',
-                unitPrice: product.price,
-                total: itemTotal
-            };
-
-            currentCart.push(newItem);
-            renderReceipt();
-
-            inputCodigo.value = '';
-            inputQtd.value = '1';
-            statusMessage.textContent = `ITEM ADICIONADO: ${product.name}`;
-            setTimeout(() => inputCodigo.focus(), 50);
-        }
-
-        function renderReceipt() {
-            if (!caixaAberto || currentCart.length === 0) {
-                receiptContainer.innerHTML = '';
-                receiptContainer.appendChild(emptyReceiptMsg);
-                emptyReceiptMsg.classList.remove('hidden');
-                totalAmount = 0;
-            } else {
-                emptyReceiptMsg.classList.add('hidden');
-                receiptContainer.innerHTML = '';
-
-                totalAmount = 0;
-                currentCart.forEach((item, index) => {
-                    totalAmount += item.total;
-                    const row = document.createElement('div');
-                    row.className = 'flex justify-between items-center py-1 border-b border-gray-200/50 hover:bg-amber-100/50 px-1 rounded transition item-row-new';
-                    row.innerHTML = `
-                        <div class="flex-1 pr-2 truncate">
-                            <span class="text-pdv-border-red font-bold mr-1">${String(index + 1).padStart(3, '0')}</span>
-                            <span class="font-mono text-xs text-gray-600 mr-2">${item.code}</span>
-                            <span class="font-bold text-gray-900">${item.name}</span>
-                        </div>
-                        <div class="text-right font-mono text-xs">
-                            <span class="text-gray-600 mr-2">${formatQtd(item.qty)} ${item.unitLabel} x ${formatBRL(item.unitPrice)}</span>
-                            <span class="font-bold text-gray-900 text-sm">R$ ${formatBRL(item.total)}</span>
-                        </div>
-                    `;
-                    receiptContainer.appendChild(row);
-                });
-            }
-
-            dispTotalCompra.textContent = formatBRL(totalAmount);
-            receiptSubtotal.textContent = `R$ ${formatBRL(totalAmount)}`;
-            itemsCountLabel.textContent = `TOTAL DE ITENS: ${currentCart.length}`;
-            calculateChange();
-        }
-
-        inputCodigo.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                processBarcode(inputCodigo.value);
+        // Ouve a tecla T no notebook para abrir/fechar o teclado virtual
+        window.addEventListener('keydown', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if ((e.key === 't' || e.key === 'T') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+                const teclado = document.getElementById('janela-teclado');
+                if (teclado) {
+                    teclado.style.display = teclado.style.display === 'none' ? 'block' : 'none';
+                }
             }
         });
 
-        // ESCUTA GLOBAL DE ATALHOS DO TECLADO
-        window.addEventListener('keydown', function(event) {
-            const activeElem = document.activeElement;
-            const tecla = event.key.toLowerCase();
-
-            if (event.key === 'F2') {
-                event.preventDefault();
-                toggleHelpModal();
-                return;
-            }
-            if (event.key === 'Escape') {
-                helpModal.classList.add('hidden');
-                return;
-            }
-            if (event.key === 'a') {
-                event.preventDefault();
-                abrirCaixa();
-                return;
-            }
-
-            if (!caixaAberto) return;
-
-            if (activeElem === inputCodigo || activeElem === inputQtd) {
-                if (event.code !== 'Space') return;
-            }
-
-            let formaPagamento = '';
-            let acaoRealizada = false;
-
-            if (tecla === 'c') {
-                formaPagamento = 'Cartão de Crédito';
-                acaoRealizada = true;
-            } else if (tecla === 'd') {
-                formaPagamento = 'Cartão de Débito';
-                acaoRealizada = true;
-            } else if (tecla === 'p') {
-                formaPagamento = 'PIX';
-                acaoRealizada = true;
-            } else if (event.code === 'Space') {
-                if (activeElem.tagName !== 'INPUT') event.preventDefault();
-                formaPagamento = 'Dinheiro';
-                acaoRealizada = true;
-            }
-
-            if (acaoRealizada) {
-                let valorDigitado = prompt(
-                    `FORMA DE PAGAMENTO: [${formaPagamento.toUpperCase()}]\nTotal da Compra: R$ ${formatBRL(totalAmount)}\n\nDigite o valor pago pelo cliente:`,
-                    totalAmount > 0 ? totalAmount.toFixed(2) : "0.00"
-                );
-
-                if (valorDigitado !== null) {
-                    let numValor = parseFloat(valorDigitado.replace(',', '.')) || 0;
-                    inputPagamento.value = formatBRL(numValor);
-                    calculateChange();
-                    
-                    statusMessage.textContent = `PAGAMENTO EM ${formaPagamento.toUpperCase()}: R$ ${formatBRL(numValor)}`;
-
-                    // EXIBE O ALERT COM O RESUMO DO PAGAMENTO
-                    alert(`=== COMPROVANTE DE PAGAMENTO ===\nForma: ${formaPagamento}\nTotal da Compra: R$ ${formatBRL(totalAmount)}\nValor Pago: R$ ${formatBRL(numValor)}`);
-
-					// 🚀 CHAMA A LIMPEZA AUTOMÁTICA DA VENDA AQUI
-                    limparAposVenda();
-				
-				}
+        // Liga o evento de Enter somente depois que o DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputCodigo = document.getElementById('input-codigo');
+            if (inputCodigo) {
+                inputCodigo.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        tocarBip();
+                        if (typeof processBarcode === 'function') {
+                            processBarcode(e.target.value);
+                        }
+                    }
+                });
             }
         });
     </script>
-
 </body>
 </html>
